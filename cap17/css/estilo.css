@@ -28,25 +28,43 @@ body {
   margin-bottom: 2rem;
 }
 
+.secao-titulo {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--cor-texto);
+}
+
 .grade {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
+  margin-bottom: 2.5rem;
 }
 
-/* Transições e animações na camada Composite (GPU) */
+/* Transições e animações na camada Composite (GPU: apenas transform e opacity) */
 .card-interativo {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.25s ease;
 }
 
 .card-interativo:hover {
-  transform: translateY(-4px);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 18px 32px -10px rgba(15, 23, 42, 0.22);
+  border-color: var(--cor-primaria);
+}
+
+.card-interativo:hover .card__acao {
+  transform: translateX(6px);
+  opacity: 1;
 }
 
 @keyframes surgir-suave {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
@@ -54,16 +72,51 @@ body {
   }
 }
 
+/*
+ * IMPORTANTE: usamos "backwards" (e não "forwards"/"both") para que, ao terminar
+ * a entrada, o @keyframes libere a propriedade transform para o :hover funcionar!
+ */
 .animar-entrada {
-  animation: surgir-suave 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: surgir-suave 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animar-entrada--1 { animation-delay: 0.08s; }
+.animar-entrada--2 { animation-delay: 0.24s; }
+.animar-entrada--3 { animation-delay: 0.40s; }
+
+@keyframes pulsar-selo {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.82;
+  }
 }
 
 /* Arquitetura BEM: .bloco__elemento--modificador */
 .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background: #ffffff;
   border: 1px solid var(--cor-borda);
   border-radius: 12px;
   padding: 1.5rem;
+}
+
+.card__selo {
+  align-self: flex-start;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--cor-primaria);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  animation: pulsar-selo 1.8s ease-in-out infinite;
 }
 
 .card__titulo {
@@ -78,13 +131,86 @@ body {
 }
 
 .card__preco {
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--cor-primaria);
+  margin-bottom: 0.5rem;
+}
+
+.card__acao {
+  display: inline-block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cor-primaria);
+  opacity: 0.75;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
 }
 
 .card--destaque {
   border: 2px solid var(--cor-primaria);
+}
+
+/* Comparativo interativo de curvas (CSS puro a 60fps com transform) */
+.pista-curvas {
+  background: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.pista-curvas:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
+
+.pista__linha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pista__rotulo {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pista__trilho {
+  background: #e2e8f0;
+  border-radius: 999px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.pista__bola {
+  display: block;
+  width: 40px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--cor-primaria);
+  transform: translateX(0);
+}
+
+.pista__bola--linear {
+  transition: transform 0.9s linear;
+}
+
+.pista__bola--ease {
+  background: #0284c7;
+  transition: transform 0.9s ease;
+}
+
+.pista__bola--bezier {
+  background: #16a34a;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pista-curvas:hover .pista__bola,
+.pista-curvas:focus-visible .pista__bola {
+  transform: translateX(min(58vw, 520px));
 }
 
 .voltar {
@@ -99,6 +225,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

@@ -10,27 +10,56 @@
   <main class="container">
     <header class="topo">
       <h1>Capítulo 17 — Animações a 60fps e Metodologia BEM</h1>
-      <p>Passe o mouse sobre os cards para testar <code>cubic-bezier(0.22, 1, 0.36, 1)</code> animando apenas <code>transform</code> e <code>opacity</code>.</p>
+      <p>
+        Recarregue a página para ver a entrada escalonada (<code>@keyframes surgir-suave</code>) e
+        <strong>passe o mouse sobre os cards</strong> para testar <code>cubic-bezier(0.22, 1, 0.36, 1)</code>
+        animando apenas <code>transform</code> e <code>opacity</code> na GPU.
+      </p>
     </header>
 
-    <section class="grade">
-      <article class="card card-interativo animar-entrada">
-        <h2 class="card__titulo">Hatch 1.0 Econômico</h2>
-        <p class="card__descricao">Classes BEM: <code>.card</code> e <code>.card__titulo</code>.</p>
-        <p class="card__preco">R$ 44.900</p>
-      </article>
+    <section aria-labelledby="tit-cards">
+      <h2 id="tit-cards" class="secao-titulo">1. Cards BEM + Entrada Escalonada + Hover 60fps</h2>
+      <div class="grade">
+        <article class="card card-interativo animar-entrada animar-entrada--1">
+          <h3 class="card__titulo">Hatch 1.0 Econômico</h3>
+          <p class="card__descricao">Classes BEM: <code>.card</code> e <code>.card__titulo</code>.</p>
+          <p class="card__preco">R$ 44.900</p>
+          <span class="card__acao">Passe o mouse para elevar &rarr;</span>
+        </article>
 
-      <article class="card card--destaque card-interativo animar-entrada">
-        <h2 class="card__titulo">SUV Automático 2.0</h2>
-        <p class="card__descricao">Modificador BEM aplicado: <code>.card--destaque</code>.</p>
-        <p class="card__preco">R$ 94.500</p>
-      </article>
+        <article class="card card--destaque card-interativo animar-entrada animar-entrada--2">
+          <span class="card__selo">Oferta 60fps</span>
+          <h3 class="card__titulo">SUV Automático 2.0</h3>
+          <p class="card__descricao">Modificador BEM <code>.card--destaque</code> + selo com <code>@keyframes</code> contínuo.</p>
+          <p class="card__preco">R$ 94.500</p>
+          <span class="card__acao">Passe o mouse para elevar &rarr;</span>
+        </article>
 
-      <article class="card card-interativo animar-entrada">
-        <h2 class="card__titulo">Sedan 1.6 Flex</h2>
-        <p class="card__descricao">Entrada suave com <code>@keyframes surgir-suave</code>.</p>
-        <p class="card__preco">R$ 58.900</p>
-      </article>
+        <article class="card card-interativo animar-entrada animar-entrada--3">
+          <h3 class="card__titulo">Sedan 1.6 Flex</h3>
+          <p class="card__descricao">Entrada com <code>animation-fill-mode: backwards</code> sem bloquear o <code>:hover</code>.</p>
+          <p class="card__preco">R$ 58.900</p>
+          <span class="card__acao">Passe o mouse para elevar &rarr;</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="pista-box" aria-labelledby="tit-curvas">
+      <h2 id="tit-curvas" class="secao-titulo">2. Comparativo Visual de Curvas (passe o mouse no quadro abaixo)</h2>
+      <div class="pista-curvas" tabindex="0" aria-label="Passe o mouse ou foque para comparar curvas de aceleração">
+        <div class="pista__linha">
+          <span class="pista__rotulo"><code>linear</code></span>
+          <div class="pista__trilho"><span class="pista__bola pista__bola--linear"></span></div>
+        </div>
+        <div class="pista__linha">
+          <span class="pista__rotulo"><code>ease</code></span>
+          <div class="pista__trilho"><span class="pista__bola pista__bola--ease"></span></div>
+        </div>
+        <div class="pista__linha">
+          <span class="pista__rotulo"><code>cubic-bezier(0.22, 1, 0.36, 1)</code></span>
+          <div class="pista__trilho"><span class="pista__bola pista__bola--bezier"></span></div>
+        </div>
+      </div>
     </section>
 
     <p class="voltar"><a href="../index.html">Voltar ao índice do repositório</a></p>
