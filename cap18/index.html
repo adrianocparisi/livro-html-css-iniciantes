@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 18 — Template Profissional (template.css)</title>
+  <link rel="stylesheet" href="css/template.css">
+</head>
+<body>
+  <header class="container mt-md mb-md flex-entre">
+    <div>
+      <h1>Template Profissional CSS3</h1>
+      <p class="mb-sm">Arquitetura completa com 6 camadas <code>@layer</code>, tokens e Dark Mode.</p>
+    </div>
+    <nav aria-label="Ações principais">
+      <a href="../index.html" class="btn btn--primario">Voltar ao Índice</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="titulo-cards">
+      <h2 id="titulo-cards">Grade Automática (<code>.grid-auto</code> + <code>.card</code>)</h2>
+      <div class="grid-auto mt-sm">
+        <article class="card">
+          <h3>Camada <code>reset</code> &amp; <code>tokens</code></h3>
+          <p>Centraliza cores, tipografia fluida e espaçamentos em <code>:root</code>.</p>
+          <a href="#acessibilidade" class="btn btn--primario">Saiba mais</a>
+        </article>
+
+        <article class="card">
+          <h3>Camada <code>layout</code></h3>
+          <p>Classes reutilizáveis <code>.container</code>, <code>.grid-auto</code> e <code>.flex-entre</code>.</p>
+          <a href="#acessibilidade" class="btn btn--primario">Ver detalhes</a>
+        </article>
+
+        <article class="card">
+          <h3>Dark Mode Nativo</h3>
+          <p>Suporte automático via <code>prefers-color-scheme: dark</code> e manual com <code>data-theme="dark"</code>.</p>
+          <a href="#acessibilidade" class="btn btn--primario">Explorar</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="acessibilidade" class="card mt-md mb-md">
+      <h2>Utilitário de Acessibilidade (<code>.sr-only</code>)</h2>
+      <p>
+        A classe <code>.sr-only</code> oculta um texto visualmente mantendo-o legível para leitores
+        de tela como NVDA e VoiceOver:
+        <span class="sr-only">Texto exclusivo para leitores de tela.</span>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

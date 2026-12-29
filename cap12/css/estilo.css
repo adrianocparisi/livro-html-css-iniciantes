@@ -1,0 +1,110 @@
+/* Capítulo 12 — Bordas, Links LVHA, Foco Acessível e Componentes */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  color: #0f172a;
+}
+
+h2 {
+  margin-bottom: 0.75rem;
+  color: #0f172a;
+}
+
+p {
+  margin-bottom: 0.75rem;
+}
+
+.card-elevado {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.08),
+    0 10px 24px -6px rgba(15, 23, 42, 0.14);
+}
+
+/* Ordem LVHA obrigatória para links */
+a:link {
+  color: #b91c1c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #7f1d1d;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:active {
+  color: #450a0a;
+}
+
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
+
+/* Customização moderna e acessível de checkboxes e radios */
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  cursor: pointer;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #b91c1c;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Tabela com bordas unificadas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.5rem;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+thead {
+  background-color: #0f172a;
+  color: #ffffff;
+}

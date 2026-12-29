@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 7 — Tabelas de Dados e Acessibilidade</title>
+</head>
+<body>
+  <header>
+    <h1>Capítulo 7 — Tabelas de Dados e Acessibilidade</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>7.1 Anatomia Completa de uma Tabela Acessível</h2>
+      <table>
+        <caption>Vendas Consolidadas — 1º Trimestre de 2027</caption>
+        <colgroup>
+          <col span="1" class="col-equipe">
+          <col span="3" class="col-valores">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Equipe</th>
+            <th scope="col">Janeiro</th>
+            <th scope="col">Fevereiro</th>
+            <th scope="col">Março</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Equipe A</th>
+            <td>R$ 12.000</td>
+            <td>R$ 15.500</td>
+            <td>R$ 14.200</td>
+          </tr>
+          <tr>
+            <th scope="row">Equipe B</th>
+            <td>R$ 18.400</td>
+            <td>R$ 17.900</td>
+            <td>R$ 21.000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Total Geral</th>
+            <td>R$ 30.400</td>
+            <td>R$ 33.400</td>
+            <td>R$ 35.200</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section>
+      <h2>7.2 Mesclando Células: Gráfico de Gantt com colspan</h2>
+      <table>
+        <caption>Cronograma de Lançamento — Novo Site</caption>
+        <thead>
+          <tr>
+            <th scope="col">Etapa</th>
+            <th scope="col">Sem 1</th>
+            <th scope="col">Sem 2</th>
+            <th scope="col">Sem 3</th>
+            <th scope="col">Sem 4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1. HTML5</th>
+            <td colspan="2">Planejamento e Estrutura</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <th scope="row">2. CSS3</th>
+            <td></td>
+            <td colspan="2">Layout e Responsividade</td>
+            <td></td>
+          </tr>
+          <tr>
+            <th scope="row">3. Deploy</th>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>Publicação Final</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">Voltar ao índice do repositório</a></p>
+  </footer>
+</body>
+</html>

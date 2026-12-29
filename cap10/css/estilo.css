@@ -1,0 +1,88 @@
+/* Capítulo 10 — CSSOM, Especificidade, Herança e @layer */
+@layer reset, base, componentes, utilitarios;
+
+@layer reset {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+}
+
+@layer base {
+  body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    color: #1e293b;
+    background-color: #f8fafc;
+    line-height: 1.6;
+    padding: 2rem;
+  }
+
+  h1, h2 {
+    margin-bottom: 0.75rem;
+    color: #0f172a;
+  }
+
+  p {
+    color: #334155;
+    margin-bottom: 0.75rem;
+  }
+}
+
+@layer componentes {
+  .topo,
+  .conteudo {
+    max-width: 820px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .bloco {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Especificidade: (0,0,1,0) */
+  .destaque {
+    color: #b91c1c;
+    font-weight: 600;
+  }
+
+  /* Especificidade: (0,1,0,0) */
+  #especial {
+    color: #1d4ed8;
+  }
+
+  /* Demonstração de herança controlada */
+  .caixa-pai {
+    border: 2px dashed #0284c7;
+    color: #0f766e;
+  }
+
+  .herda-borda {
+    border: inherit;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .reseta-cor {
+    color: initial;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.7em 1.4em;
+    background-color: #b91c1c;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    margin-right: 0.5rem;
+  }
+}
+
+@layer utilitarios {
+  .btn-escuro {
+    background-color: #0f172a;
+  }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 13 — Seletores Modernos, Variáveis CSS e Dark Mode</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho">
+      <h1>Capítulo 13 — Seletores Modernos e Dark Mode</h1>
+      <p>
+        Altere o tema do sistema (ou adicione <code>data-theme="dark"</code> na tag
+        <code>&lt;html&gt;</code> pelo DevTools) para testar o Dark Mode automático e manual.
+      </p>
+    </header>
+
+    <article class="card">
+      <h2>Seletores <code>:is()</code>, <code>:where()</code> e <code>:nth-child(3n+1)</code></h2>
+      <h3>Subtítulo estilizado em grupo via <code>:is(h2, h3, h4)</code></h3>
+      <ul class="lista-destaque">
+        <li>Item 1 — destacado por <code>3n+1</code> e marcador <code>::marker</code></li>
+        <li>Item 2 — estilo padrão</li>
+        <li>Item 3 — estilo padrão</li>
+        <li>Item 4 — destacado novamente por <code>3n+1</code></li>
+      </ul>
+      <p class="aviso">Aviso usando fallback: <code>var(--cor-alerta, #dc2626)</code>.</p>
+    </article>
+
+    <section class="card form-card">
+      <h2>Seletor de Pai <code>:has(input:user-invalid)</code> e <code>::placeholder</code></h2>
+      <p>Digite um e-mail inválido e clique fora do campo para ver a borda do card pai reagir automaticamente via CSS puro!</p>
+      <label for="email">Seu e-mail:</label>
+      <input type="email" id="email" name="email" placeholder="ex.: aluno@dominio.com" required>
+    </section>
+
+    <footer>
+      <p><a href="../index.html">Voltar ao índice do repositório</a></p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 12 — Bordas, Sombras, Links LVHA e Componentes</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Capítulo 12 — Bordas, Links LVHA e Componentes</h1>
+
+    <section class="card-elevado">
+      <h2>Card com <code>box-shadow</code> em Camadas e Links LVHA</h2>
+      <p>
+        Navegue usando a tecla <code>Tab</code> para visualizar o anel de foco acessível com
+        <code>:focus-visible</code> (usando <code>outline</code>, sem causar pulos de layout).
+      </p>
+      <p>
+        <a href="#tabela-precos">Ir para a tabela abaixo</a> •
+        <a href="../index.html">Voltar ao índice do repositório</a>
+      </p>
+    </section>
+
+    <section class="card-elevado">
+      <h2>Checkboxes e Radios com <code>accent-color</code></h2>
+      <form action="#">
+        <label class="opcao">
+          <input type="checkbox" name="opcionais" value="ar" checked>
+          Ar-condicionado digital
+        </label>
+        <label class="opcao">
+          <input type="checkbox" name="opcionais" value="multimidia">
+          Central multimídia com espelhamento
+        </label>
+        <label class="opcao">
+          <input type="radio" name="cambio" value="auto" checked>
+          Câmbio Automático
+        </label>
+        <label class="opcao">
+          <input type="radio" name="cambio" value="manual">
+          Câmbio Manual
+        </label>
+      </form>
+    </section>
+
+    <section id="tabela-precos" class="card-elevado">
+      <h2>Tabela Estilizada com <code>border-collapse: collapse</code></h2>
+      <table>
+        <caption>Planos de Revisão Preventiva</caption>
+        <thead>
+          <tr>
+            <th scope="col">Plano</th>
+            <th scope="col">Itens Verificados</th>
+            <th scope="col">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Essencial</th>
+            <td>40 itens + troca de óleo</td>
+            <td>R$ 390,00</td>
+          </tr>
+          <tr>
+            <th scope="row">Completo</th>
+            <td>80 itens + alinhamento e balanceamento</td>
+            <td>R$ 680,00</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

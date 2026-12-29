@@ -1,0 +1,268 @@
+/* Folha de Estilo — Projeto B: Oficina TechMotors ERP (Capítulos 9 e 19) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-primaria: #0284c7;
+  --cor-primaria-hover: #0369a1;
+  --cor-escura: #0f172a;
+  --cor-fundo: #f1f5f9;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-borda: #cbd5e1;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+header {
+  background: var(--cor-escura);
+  color: #ffffff;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+header h1 {
+  font-size: 1.45rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+nav a:link,
+nav a:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background-color 0.25s ease;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  background-color: var(--cor-primaria);
+}
+
+main {
+  width: 100%;
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  color: var(--cor-escura);
+  margin-bottom: 12px;
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+figure {
+  margin: 16px 0;
+}
+
+figcaption {
+  margin-top: 8px;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.login-box {
+  max-width: 420px;
+  margin: 60px auto;
+  text-align: center;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 28px 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.login-box img {
+  margin: 0 auto 16px;
+}
+
+.login-box form {
+  text-align: left;
+  margin-top: 16px;
+}
+
+.link-demo {
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.link-demo a {
+  color: var(--cor-primaria);
+}
+
+.btn-novo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0;
+  background: #16a34a;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.btn-novo:hover {
+  background: #15803d;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  background: var(--cor-superficie);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+thead {
+  background: var(--cor-escura);
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--cor-fundo);
+}
+
+tfoot {
+  background: #e2e8f0;
+  font-weight: bold;
+}
+
+fieldset {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 8px;
+  color: var(--cor-escura);
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  font-size: 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+button[type="submit"] {
+  background: var(--cor-primaria);
+  color: #ffffff;
+}
+
+button[type="submit"]:hover {
+  background: var(--cor-primaria-hover);
+}
+
+button[type="reset"] {
+  background: #e2e8f0;
+  color: var(--cor-texto);
+}
+
+footer {
+  background: var(--cor-escura);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 20px;
+  margin-top: 32px;
+}
+
+footer a {
+  color: #7dd3fc;
+}
+
+@media (max-width: 600px) {
+  header,
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}

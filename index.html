@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="Repositório oficial de exemplos e projetos integradores do livro Iniciante: Desenvolvimento Web com HTML5 e CSS3, de Adriano Cavalcanti Parisi.">
+  <title>Repositório Oficial — Iniciante: Desenvolvimento Web com HTML5 e CSS3</title>
+  <link rel="stylesheet" href="template.css">
+  <style>
+    .hero-livro {
+      background: linear-gradient(135deg, #0f172a 0%, #7f1d1d 100%);
+      color: #ffffff;
+      padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    }
+    .hero-livro p {
+      color: #e2e8f0;
+    }
+    .etiqueta {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.18);
+      color: #facc15;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+    .secao-lista {
+      padding-block: 2rem;
+    }
+    .card-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card-link h3 {
+      margin-bottom: 0.25rem;
+    }
+    .card-link p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+    .tag-cap {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--cor-primaria);
+      letter-spacing: 0.05em;
+    }
+    .rodape-portal {
+      border-top: 1px solid var(--cor-borda);
+      padding-block: 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-livro">
+    <div class="container">
+      <span class="etiqueta">SÉRIE FORMAÇÃO DEV • FRONT-END MODERNO</span>
+      <h1>Iniciante: Desenvolvimento Web com HTML5 e CSS3</h1>
+      <p>
+        Repositório oficial de códigos-fonte, arquivos-base e projetos integradores do livro de
+        <strong>Adriano Cavalcanti Parisi</strong>. Abra qualquer exemplo abaixo com o
+        <strong>Live Server</strong> ou diretamente pelo GitHub Pages.
+      </p>
+      <div class="mt-sm">
+        <a href="#projetos" class="btn btn--primario">Ver Projetos Integradores</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="projetos" class="secao-lista" aria-labelledby="tit-projetos">
+      <h2 id="tit-projetos">Projetos Integradores (Capítulos 9 e 19)</h2>
+      <div class="grid-auto mt-sm">
+        <article class="card card-link">
+          <div>
+            <span class="tag-cap">Projeto A • Manual (HTML5 + CSS3)</span>
+            <h3>AutoPrime Veículos</h3>
+            <p>Site comercial multi-páginas com 5 páginas, catálogo de cards, tabela de estoque, formulários POST e mapa OpenStreetMap.</p>
+          </div>
+          <a href="autoprime/index.html" class="btn btn--primario">Abrir AutoPrime</a>
+        </article>
+
+        <article class="card card-link">
+          <div>
+            <span class="tag-cap">Projeto B • Com IA + Prompts</span>
+            <h3>Oficina TechMotors (ERP)</h3>
+            <p>Sistema administrativo com tela de login, painel principal, tabela de Ordens de Serviço (OS) e cadastro de nova OS.</p>
+          </div>
+          <a href="oficina/index.html" class="btn btn--primario">Abrir Oficina</a>
+        </article>
+
+        <article class="card card-link">
+          <div>
+            <span class="tag-cap">Projeto C • Manual (CSS3)</span>
+            <h3>Landing Page DevStart</h3>
+            <p>Landing Page moderna com <code>@layer</code>, tipografia fluida <code>clamp()</code>, BEM e animações a 60fps.</p>
+          </div>
+          <a href="landing-manual/index.html" class="btn btn--primario">Abrir Landing Page</a>
+        </article>
+
+        <article class="card card-link">
+          <div>
+            <span class="tag-cap">Projeto D • Com IA + Prompts</span>
+            <h3>Portfólio Dev — Bento Grid</h3>
+            <p>Grade assimétrica Bento Grid 2D com Dark Mode automático/manual (WCAG AA) e Container Queries (<code>@container</code>).</p>
+          </div>
+          <a href="portfolio-ia/index.html" class="btn btn--primario">Abrir Portfólio</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-lista" aria-labelledby="tit-parte1">
+      <h2 id="tit-parte1">Parte I — Estruturação Profissional com HTML5</h2>
+      <div class="grid-auto mt-sm">
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 1</span><h3>IA no Desenvolvimento Web</h3><p>Copiloto vs. Piloto Automático, 4 elementos do prompt e correção de alucinação.</p></div>
+          <a href="cap01/index.html" class="btn btn--primario">Abrir Cap. 1</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 2</span><h3>Estrutura Mínima e SEO</h3><p>Standards Mode, <code>&lt;head&gt;</code> completo, Open Graph e <code>favicon.svg</code>.</p></div>
+          <a href="cap02/index.html" class="btn btn--primario">Abrir Cap. 2</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 3</span><h3>Semântica e ARIA</h3><p>Landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>aside</code>), <code>&lt;time&gt;</code> e <code>&lt;address&gt;</code>.</p></div>
+          <a href="cap03/index.html" class="btn btn--primario">Abrir Cap. 3</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 4</span><h3>Textos, Listas e Entidades</h3><p>Hierarquia de títulos, <code>&lt;dl&gt;</code> para ficha técnica, <code>&lt;blockquote&gt;</code> e entidades HTML.</p></div>
+          <a href="cap04/index.html" class="btn btn--primario">Abrir Cap. 4</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 5</span><h3>Hiperlinks e URLs</h3><p>Links relativos, subpastas (<code>../</code>), breadcrumb, <code>download</code> PDF e <code>noopener noreferrer</code>.</p></div>
+          <a href="cap05/index.html" class="btn btn--primario">Abrir Cap. 5</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 6</span><h3>Mídia Moderna e Ícones</h3><p><code>&lt;picture&gt;</code> responsivo (WebP/JPG), <code>&lt;video&gt;</code> com legendas <code>.vtt</code> e Bootstrap Icons.</p></div>
+          <a href="cap06/index.html" class="btn btn--primario">Abrir Cap. 6</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 7</span><h3>Tabelas Acessíveis</h3><p><code>&lt;caption&gt;</code>, <code>&lt;colgroup&gt;</code>, <code>scope</code> e Gráfico de Gantt com <code>colspan</code>.</p></div>
+          <a href="cap07/index.html" class="btn btn--primario">Abrir Cap. 7</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 8</span><h3>Formulários e Segurança</h3><p><code>method="POST"</code>, <code>&lt;fieldset&gt;</code>, validação com <code>pattern</code> (Regex) e <code>&lt;datalist&gt;</code>.</p></div>
+          <a href="cap08/index.html" class="btn btn--primario">Abrir Cap. 8</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-lista" aria-labelledby="tit-parte2">
+      <h2 id="tit-parte2">Parte II — Estilização Profissional com CSS3</h2>
+      <div class="grid-auto mt-sm">
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 10</span><h3>CSSOM, Especificidade e @layer</h3><p>Disputa entre tag, classe e ID, herança controlada e camadas <code>@layer</code>.</p></div>
+          <a href="cap10/index.html" class="btn btn--primario">Abrir Cap. 10</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 11</span><h3>Cores WCAG, clamp() e Fundos</h3><p>HEX/RGBA/HSL acessíveis, tipografia fluida e múltiplos fundos em camadas.</p></div>
+          <a href="cap11/index.html" class="btn btn--primario">Abrir Cap. 11</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 12</span><h3>Bordas, Links LVHA e Foco</h3><p><code>box-shadow</code> em camadas, <code>:focus-visible</code>, <code>accent-color</code> e tabelas.</p></div>
+          <a href="cap12/index.html" class="btn btn--primario">Abrir Cap. 12</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 13</span><h3>Seletores Modernos e Dark Mode</h3><p><code>:is()</code>, <code>:where()</code>, <code>:has()</code>, <code>:nth-child(3n+1)</code>, <code>:root</code> e tema escuro.</p></div>
+          <a href="cap13/index.html" class="btn btn--primario">Abrir Cap. 13</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 14</span><h3>Box Model e Position Sticky</h3><p><code>content-box</code> vs. <code>border-box</code>, <code>flow-root</code>, <code>overflow: clip</code> e selo absoluto.</p></div>
+          <a href="cap14/index.html" class="btn btn--primario">Abrir Cap. 14</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 15</span><h3>Flexbox e CSS Grid</h3><p>Menu flex, <code>grid-template-areas</code> e galeria fluida com <code>auto-fit</code> e <code>minmax()</code>.</p></div>
+          <a href="cap15/index.html" class="btn btn--primario">Abrir Cap. 15</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 16</span><h3>Responsivo e @container</h3><p>Grade Mobile-First, Container Queries e <code>prefers-reduced-motion</code>.</p></div>
+          <a href="cap16/index.html" class="btn btn--primario">Abrir Cap. 16</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 17</span><h3>Animações 60fps e BEM</h3><p><code>cubic-bezier()</code>, <code>@keyframes</code> na GPU (<code>transform</code>/<code>opacity</code>) e convenção BEM.</p></div>
+          <a href="cap17/index.html" class="btn btn--primario">Abrir Cap. 17</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 18</span><h3>Template Profissional</h3><p>Demonstração completa do boilerplate <code>template.css</code> pronto para produção.</p></div>
+          <a href="cap18/index.html" class="btn btn--primario">Abrir Cap. 18</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-lista" aria-labelledby="tit-base">
+      <h2 id="tit-base">Arquivos-Base da Abertura e Referência</h2>
+      <div class="grid-auto mt-sm">
+        <article class="card card-link">
+          <div><span class="tag-cap">Abertura 0.5</span><h3>modelo.html</h3><p>Esqueleto mínimo HTML5 para testes rápidos de trechos dos capítulos.</p></div>
+          <a href="modelo.html" class="btn btn--primario">Abrir modelo.html</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Capítulo 18</span><h3>template.css</h3><p>Folha de estilo boilerplate com 6 camadas <code>@layer</code>, tokens e Dark Mode.</p></div>
+          <a href="template.css" class="btn btn--primario">Ver template.css</a>
+        </article>
+        <article class="card card-link">
+          <div><span class="tag-cap">Abertura 0.3</span><h3>config/settings.json</h3><p>Configuração oficial recomendada para o Visual Studio Code + Prettier.</p></div>
+          <a href="config/settings.json" class="btn btn--primario">Ver settings.json</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container rodape-portal">
+    <p>
+      &copy; 2027 <strong>Adriano Cavalcanti Parisi</strong> — Código disponibilizado para fins de estudo e prática
+      (Licença MIT).
+    </p>
+  </footer>
+</body>
+</html>

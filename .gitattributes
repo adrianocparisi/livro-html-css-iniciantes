@@ -1,0 +1,5 @@
+# Evita conversão de quebras de linha em arquivos binários
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 5 — Hiperlinks, Anatomia de URLs e Navegação Segura</title>
+</head>
+<body>
+  <header id="topo">
+    <h1>Capítulo 5 — Hiperlinks e Navegação Segura</h1>
+    <nav aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Repositório</a></li>
+        <li>Capítulo 5 (Início)</li>
+      </ol>
+    </nav>
+    <nav aria-label="Navegação do capítulo">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="contato.html">Contato (link relativo)</a></li>
+        <li><a href="paginas/detalhe.html">Detalhe em subpasta (paginas/detalhe.html)</a></li>
+        <li><a href="#destaque">Ir para seção Destaque (âncora)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="destaque">
+      <h2>Links de Download, Telefone e Navegação Externa Segura</h2>
+      <ul>
+        <li>
+          <a href="docs/tabela-precos.pdf" download="Tabela-AutoPrime.pdf">
+            Baixar Tabela de Preços (PDF)
+          </a>
+        </li>
+        <li>
+          <a href="tel:+5519999999999">Ligar agora: (19) 99999-9999</a>
+        </li>
+        <li>
+          <a href="mailto:contato@autoprime.com">Enviar e-mail: contato@autoprime.com</a>
+        </li>
+        <li>
+          <a href="https://github.com/adrianocparisi/livro-html-css-iniciantes"
+             target="_blank"
+             rel="noopener noreferrer">
+            Repositório Oficial no GitHub (abre em nova aba com segurança)
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Anatomia de uma URL</h2>
+      <p><code>https://loja.com.br/carros/index.html?marca=fiat#destaque</code></p>
+      <dl>
+        <dt>Protocolo</dt>
+        <dd><code>https://</code> — comunicação segura e criptografada.</dd>
+        <dt>Host / Domínio</dt>
+        <dd><code>loja.com.br</code> — endereço do servidor.</dd>
+        <dt>Caminho (Path)</dt>
+        <dd><code>/carros/index.html</code> — localização da pasta e do arquivo.</dd>
+        <dt>Query String</dt>
+        <dd><code>?marca=fiat</code> — parâmetros extras enviados na URL.</dd>
+        <dt>Fragment / Âncora</dt>
+        <dd><code>#destaque</code> — salta direto para o elemento com esse <code>id</code>.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="#topo">Voltar ao topo</a> | <a href="../index.html">Índice do Repositório</a></p>
+  </footer>
+</body>
+</html>

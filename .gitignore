@@ -1,0 +1,14 @@
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos temporários e backups de editores
+*.log
+*.tmp
+*.bak
+*~
+
+# Configurações locais pessoais do editor (o modelo oficial fica em config/settings.json)
+.vscode/
+.idea/

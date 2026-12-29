@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 16 — Design Responsivo Mobile-First e @container</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Capítulo 16 — Mobile-First e Container Queries (<code>@container</code>)</h1>
+      <p>Redimensione a janela e observe o mesmo componente <code>.card-auto</code> se adaptar ao tamanho do pai.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Grade Mobile-First (1 col → 2 cols em 768px → 3 cols em 1024px)</h2>
+      <div class="grade-servicos">
+        <article class="servico"><h3>Revisão Preventiva</h3><p>Inspeção completa em 80 itens.</p></article>
+        <article class="servico"><h3>Laudo Cautelar</h3><p>Procedência e histórico garantidos.</p></article>
+        <article class="servico"><h3>Financiamento</h3><p>Condições transparentes e ágeis.</p></article>
+      </div>
+    </section>
+
+    <section class="demo-container">
+      <h2>Mesmo Card em Dois Contêineres (<code>@container card-veiculo</code>)</h2>
+      <div class="layout-duplo">
+        <div class="wrapper-card">
+          <article class="card-auto">
+            <img src="https://placehold.co/220x140/0f172a/ffffff?text=SUV+2.0" alt="SUV 2.0" width="220" height="140">
+            <div>
+              <h3>Card na Área Principal (&ge; 480px)</h3>
+              <p>Quando o contêiner pai tem pelo menos 480px, o card muda automaticamente para horizontal (<code>flex-direction: row</code>).</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="wrapper-card">
+          <article class="card-auto">
+            <img src="https://placehold.co/220x140/b91c1c/ffffff?text=Lateral" alt="Miniatura lateral" width="220" height="140">
+            <div>
+              <h3>Card na Barra Lateral (&lt; 480px)</h3>
+              <p>Mesmo HTML e CSS — aqui permanece em coluna porque o pai é mais estreito.</p>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <p class="voltar"><a href="../index.html">Voltar ao índice do repositório</a></p>
+  </main>
+</body>
+</html>

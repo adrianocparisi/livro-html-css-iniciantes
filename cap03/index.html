@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 3 — Semântica, Landmarks e Acessibilidade (ARIA)</title>
+</head>
+<body>
+  <header>
+    <h1>Blog AutoPrime — Semântica HTML5</h1>
+    <nav aria-label="Navegação principal do blog">
+      <ul>
+        <li><a href="#novidades">Novidades</a></li>
+        <li><a href="#links-uteis">Links Relacionados</a></li>
+        <li><a href="../index.html">Índice do Repositório</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="novidades">
+      <h2>Últimas Publicações</h2>
+
+      <article>
+        <header>
+          <h3>Lançamento do Novo Catálogo Digital</h3>
+          <p>Publicado em <time datetime="2027-01-15">15 de janeiro de 2027</time></p>
+        </header>
+        <p>Agora você pode comparar versões lado a lado pelo celular.</p>
+        <footer>
+          <address>
+            Dúvidas? <a href="mailto:contato@autoprime.com">contato@autoprime.com</a>
+          </address>
+        </footer>
+      </article>
+
+      <article>
+        <header>
+          <h3>Checklist de Revisão Preventiva em 80 Itens</h3>
+          <p>Publicado em <time datetime="2027-02-02">2 de fevereiro de 2027</time></p>
+        </header>
+        <p>
+          Cada veículo seminovo passa por inspeção mecânica, elétrica e laudo cautelar completo
+          antes de entrar no showroom.
+        </p>
+      </article>
+    </section>
+
+    <aside id="links-uteis" aria-label="Conteúdo complementar">
+      <h2>Links Relacionados</h2>
+      <ul>
+        <li><a href="../autoprime/quero_comprar.html">Ver estoque da AutoPrime</a></li>
+        <li><a href="../cap04/index.html">Próximo capítulo: Textos e Listas</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <address>
+      AutoPrime Veículos — Av. Exemplo, 1000, Centro •
+      <a href="mailto:contato@autoprime.com">contato@autoprime.com</a>
+    </address>
+    <p>&copy; 2027 Livro HTML5 e CSS3 para Iniciantes</p>
+  </footer>
+</body>
+</html>

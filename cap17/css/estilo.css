@@ -1,0 +1,104 @@
+/* Capítulo 17 — Efeitos, Animações a 60fps e Arquitetura BEM */
+:root {
+  --cor-primaria: #b91c1c;
+  --cor-texto: #0f172a;
+  --cor-fundo: #f8fafc;
+  --cor-borda: #cbd5e1;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.topo {
+  margin-bottom: 2rem;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Transições e animações na camada Composite (GPU) */
+.card-interativo {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.card-interativo:hover {
+  transform: translateY(-4px);
+}
+
+@keyframes surgir-suave {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animar-entrada {
+  animation: surgir-suave 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Arquitetura BEM: .bloco__elemento--modificador */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.card__titulo {
+  font-size: 1.2rem;
+  color: var(--cor-texto);
+  margin-bottom: 0.5rem;
+}
+
+.card__descricao {
+  color: #475569;
+  margin-bottom: 1rem;
+}
+
+.card__preco {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.card--destaque {
+  border: 2px solid var(--cor-primaria);
+}
+
+.voltar {
+  margin-top: 2rem;
+}
+
+.voltar a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

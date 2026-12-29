@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 1 — Inteligência Artificial no Desenvolvimento Web</title>
+</head>
+<body>
+  <header>
+    <h1>Capítulo 1 — Inteligência Artificial no Desenvolvimento Web</h1>
+    <p>Exemplo prático de HTML5 puro aplicando os conceitos do Capítulo 1.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Copiloto vs. Piloto Automático</h2>
+      <p>
+        Usar a Inteligência Artificial como <strong>copiloto</strong> significa escrever a estrutura
+        inicial por conta própria, compreender cada tag e pedir à IA revisões, explicações de erros
+        e sugestões de acessibilidade — validando tudo no navegador e no Validador do W3C.
+      </p>
+      <p>
+        Já o uso no <em>piloto automático</em> ocorre quando copiamos e colamos código pronto sem
+        entender como ele funciona, ficando reféns de bugs e alucinações na primeira manutenção.
+      </p>
+    </section>
+
+    <section>
+      <h2>Os 4 Elementos de um Bom Prompt</h2>
+      <ol>
+        <li><strong>Papel / Contexto:</strong> “Atue como desenvolvedor front-end focado em acessibilidade.”</li>
+        <li><strong>Tarefa clara:</strong> “Revise este formulário HTML5 abaixo.”</li>
+        <li><strong>Restrições técnicas:</strong> “Use apenas HTML5 semântico e CSS3 nativo, sem frameworks.”</li>
+        <li><strong>Formato de saída:</strong> “Liste os erros encontrados em tópicos e mostre o código corrigido comentado.”</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Exemplo de Auditoria — Corrigindo uma Alucinação de IA (Desafio 1)</h2>
+      <p>Antes (código com tag e atributo inventados que falham no Validador W3C):</p>
+      <pre><code>&lt;cabecalho cor="vermelho"&gt;
+  &lt;h1&gt;Bem-vindo à AutoPrime&lt;/h1&gt;
+&lt;/cabecalho&gt;</code></pre>
+
+      <p>Depois (HTML5 semântico válido — estilização visual sempre no CSS):</p>
+      <pre><code>&lt;header&gt;
+  &lt;h1&gt;Bem-vindo à AutoPrime&lt;/h1&gt;
+&lt;/header&gt;</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">Voltar ao índice do repositório</a></p>
+  </footer>
+</body>
+</html>

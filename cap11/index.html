@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 11 — Cores WCAG, Unidades, Tipografia Fluida e Múltiplos Fundos</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="banner-camadas">
+    <div class="container">
+      <h1>Tipografia Fluida com <code>clamp()</code> e Múltiplos Fundos</h1>
+      <p>
+        Redimensione a janela do navegador para ver o título escalar suavemente sem Media Queries,
+        mantendo contraste WCAG AA acima de 4.5:1 sobre o gradiente escuro.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="painel">
+      <h2>Paleta de Cores (HEX, RGBA e HSL) com Contraste WCAG</h2>
+      <div class="amostras">
+        <div class="cor cor-hex">HEX: #b91c1c (texto branco — AAA)</div>
+        <div class="cor cor-rgba">RGBA: rgba(15, 23, 42, 0.92)</div>
+        <div class="cor cor-hsl">HSL: hsl(174, 84%, 25%)</div>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>Unidades Relativas (<code>rem</code> e <code>em</code>)</h2>
+      <p>
+        Use <code>rem</code> para tamanhos de fonte e espaçamentos consistentes, e <code>em</code>
+        em botões que escalam proporcionalmente ao próprio texto:
+      </p>
+      <a href="../index.html" class="btn-escala">Botão com padding em <code>em</code> (Voltar ao Índice)</a>
+    </section>
+  </main>
+</body>
+</html>

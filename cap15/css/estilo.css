@@ -1,0 +1,132 @@
+/* Capítulo 15 — Layouts com Flexbox e CSS Grid */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+/* Flexbox (1 dimensão) */
+.menu-principal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+}
+
+.nav-lista {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-lista a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-lista a:hover {
+  text-decoration: underline;
+}
+
+.linha-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 1rem 2rem;
+}
+
+.card-item {
+  flex: 1 1 260px; /* cresce, encolhe, base 260px */
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+/* CSS Grid (2 dimensões): áreas nomeadas */
+.layout-pagina {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "cabecalho cabecalho"
+    "lateral   conteudo"
+    "rodape    rodape";
+  gap: 1rem;
+}
+
+.area-cabecalho {
+  grid-area: cabecalho;
+}
+
+.area-lateral {
+  grid-area: lateral;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-left: 1rem;
+}
+
+.area-conteudo {
+  grid-area: conteudo;
+  padding: 0.5rem 1.5rem 1.5rem 0.5rem;
+}
+
+.area-rodape {
+  grid-area: rodape;
+  background: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 1rem;
+}
+
+h1, h2 {
+  margin-bottom: 0.75rem;
+  color: #0f172a;
+}
+
+/* auto-fit estica os cards; auto-fill preserva trilhas vazias */
+.galeria-carros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card-grid {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #b91c1c;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .layout-pagina {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "cabecalho"
+      "conteudo"
+      "lateral"
+      "rodape";
+  }
+
+  .area-lateral,
+  .area-conteudo {
+    margin-inline: 1rem;
+    padding: 1rem;
+  }
+}

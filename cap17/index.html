@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 17 — Animações 60fps e Arquitetura BEM</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topo">
+      <h1>Capítulo 17 — Animações a 60fps e Metodologia BEM</h1>
+      <p>Passe o mouse sobre os cards para testar <code>cubic-bezier(0.22, 1, 0.36, 1)</code> animando apenas <code>transform</code> e <code>opacity</code>.</p>
+    </header>
+
+    <section class="grade">
+      <article class="card card-interativo animar-entrada">
+        <h2 class="card__titulo">Hatch 1.0 Econômico</h2>
+        <p class="card__descricao">Classes BEM: <code>.card</code> e <code>.card__titulo</code>.</p>
+        <p class="card__preco">R$ 44.900</p>
+      </article>
+
+      <article class="card card--destaque card-interativo animar-entrada">
+        <h2 class="card__titulo">SUV Automático 2.0</h2>
+        <p class="card__descricao">Modificador BEM aplicado: <code>.card--destaque</code>.</p>
+        <p class="card__preco">R$ 94.500</p>
+      </article>
+
+      <article class="card card-interativo animar-entrada">
+        <h2 class="card__titulo">Sedan 1.6 Flex</h2>
+        <p class="card__descricao">Entrada suave com <code>@keyframes surgir-suave</code>.</p>
+        <p class="card__preco">R$ 58.900</p>
+      </article>
+    </section>
+
+    <p class="voltar"><a href="../index.html">Voltar ao índice do repositório</a></p>
+  </main>
+</body>
+</html>

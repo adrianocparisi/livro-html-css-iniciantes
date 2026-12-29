@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 10 — CSSOM, Especificidade, Herança e @layer</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Capítulo 10 — Cascata, Especificidade e @layer</h1>
+    <p>Inspecione os elementos com <code>F12</code> para ver a ordem das camadas e a pontuação de especificidade.</p>
+  </header>
+
+  <main class="conteudo">
+    <section class="bloco">
+      <h2>Teste de Especificidade</h2>
+      <p>Parágrafo comum — estilizado pelo seletor de tag <code>p</code>: (0, 0, 0, 1).</p>
+      <p class="destaque">Parágrafo com classe <code>.destaque</code>: (0, 0, 1, 0) vence o seletor de tag.</p>
+      <p id="especial" class="destaque">Parágrafo com ID <code>#especial</code>: (0, 1, 0, 0) vence classe e tag.</p>
+    </section>
+
+    <section class="bloco caixa-pai">
+      <h2>Herança Controlada (<code>inherit</code>, <code>initial</code> e <code>unset</code>)</h2>
+      <p class="herda-borda">Este parágrafo força <code>border: inherit</code> para herdar a borda do pai.</p>
+      <p class="reseta-cor">Este parágrafo usa <code>color: initial</code> para voltar à cor padrão do navegador.</p>
+    </section>
+
+    <section class="bloco">
+      <h2>Camadas <code>@layer</code> sem <code>!important</code></h2>
+      <p>A camada <code>componentes</code> vence <code>base</code>, e <code>utilitarios</code> vence todas.</p>
+      <a href="../index.html" class="btn">Botão na camada componentes</a>
+      <a href="../index.html" class="btn btn-escuro">Botão com camada utilitários</a>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+/* Projeto D — Portfólio Dev com Bento Grid, Dark Mode WCAG e @container (Capítulo 19.3) */
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --txt: #0f172a;
+  --muted: #475569;
+  --borda: #cbd5e1;
+  --accent: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --txt: #f8fafc;
+    --muted: #cbd5e1;
+    --borda: #334155;
+    --accent: #facc15;
+  }
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --txt: #f8fafc;
+  --muted: #cbd5e1;
+  --borda: #334155;
+  --accent: #facc15;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  line-height: 1.6;
+  padding: 1.5rem;
+}
+
+.bento {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.tile {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.tile p {
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+.tile ul {
+  padding-left: 1.25rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid var(--borda);
+  color: var(--accent);
+}
+
+.projeto-wrap {
+  container-type: inline-size;
+}
+
+.projeto-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+}
+
+@container (min-width: 420px) {
+  .projeto-card {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.65em 1.25em;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.link-indice {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.link-indice a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .bento {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bento__perfil,
+  .bento__projeto {
+    grid-column: span 2;
+  }
+}

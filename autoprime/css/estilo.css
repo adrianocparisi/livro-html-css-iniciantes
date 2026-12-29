@@ -1,0 +1,304 @@
+/* Folha de Estilo — Projeto A: AutoPrime Veículos (Capítulos 9 e 19) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-primaria: #2563eb;
+  --cor-primaria-hover: #1d4ed8;
+  --cor-escura: #0f172a;
+  --cor-fundo: #f8fafc;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #475569;
+  --cor-borda: #cbd5e1;
+  --cor-sucesso: #16a34a;
+  --raio-borda: 8px;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+header {
+  background: var(--cor-escura);
+  color: #ffffff;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+nav a:link,
+nav a:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background-color 0.25s ease;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  background-color: var(--cor-primaria);
+}
+
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+section,
+article {
+  margin-bottom: 28px;
+}
+
+h2 {
+  color: var(--cor-escura);
+  margin-bottom: 12px;
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+main ul {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+
+figure {
+  margin: 16px 0;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+iframe {
+  max-width: 100%;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+}
+
+.container-destaque {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.container-destaque > h2 {
+  grid-column: 1 / -1;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  margin-bottom: 0;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+}
+
+.card img {
+  border-radius: 6px;
+}
+
+.preco {
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: var(--cor-primaria);
+  margin-bottom: 4px;
+}
+
+.botao-comprar {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background: var(--cor-sucesso);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: opacity 0.2s ease;
+}
+
+.botao-comprar:hover {
+  opacity: 0.92;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  background: var(--cor-superficie);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  color: var(--cor-texto-suave);
+  margin-bottom: 8px;
+}
+
+thead {
+  background: var(--cor-escura);
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--cor-fundo);
+}
+
+fieldset {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 8px;
+  color: var(--cor-escura);
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  font-size: 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  background: #eff6ff;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+button[type="submit"] {
+  background: var(--cor-primaria);
+  color: #ffffff;
+}
+
+button[type="submit"]:hover {
+  background: var(--cor-primaria-hover);
+}
+
+button[type="reset"] {
+  background: #e2e8f0;
+  color: var(--cor-texto);
+}
+
+footer {
+  background: var(--cor-escura);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 20px;
+  margin-top: 32px;
+}
+
+footer a {
+  color: #93c5fd;
+}
+
+@media (max-width: 900px) {
+  .container-destaque {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  header,
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .container-destaque {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 14 — Box Model, flow-root, Sticky e Stacking Context</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="wrapper-seguro">
+    <header class="cabecalho-fixo">
+      <div class="container">
+        <strong>Cabeçalho Sticky (<code>position: sticky; top: 0; z-index: 100</code>)</strong>
+        <a href="../index.html">Voltar ao Índice</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1>Capítulo 14 — Box Model e Fluxo de Renderização</h1>
+
+      <section class="comparacao">
+        <h2><code>content-box</code> vs. <code>border-box</code> (ambos com <code>width: 300px</code>)</h2>
+        <div class="caixa-content">
+          <strong>content-box:</strong> 300px + 40px padding + 8px borda = <strong>348px reais</strong>.
+        </div>
+        <div class="caixa-border">
+          <strong>border-box:</strong> padding e borda ficam dentro dos <strong>300px exatos</strong>.
+        </div>
+      </section>
+
+      <section class="bloco-seguro">
+        <h2>Contexto BFC Limpo com <code>display: flow-root</code></h2>
+        <p>A margem do parágrafo interno fica contida dentro do bloco, evitando Margin Collapsing.</p>
+      </section>
+
+      <section>
+        <h2>Posicionamento <code>relative</code> + Selo <code>absolute</code></h2>
+        <article class="card-oferta">
+          <span class="selo-oferta">Oferta</span>
+          <h3>Sedan 1.6 Flex 2024</h3>
+          <p>O selo vermelho usa <code>position: absolute</code> posicionado em relação a este card (<code>position: relative</code>).</p>
+        </article>
+      </section>
+
+      <section class="area-rolagem">
+        <h2>Role a página para testar o Cabeçalho Sticky</h2>
+        <p>
+          Note que o contêiner pai <code>.wrapper-seguro</code> utiliza <code>overflow: clip</code>
+          em vez de <code>overflow: hidden</code>, preservando o funcionamento de <code>position: sticky</code>.
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,114 @@
+/* Capítulo 13 — Pseudoclasses, Pseudoelementos, Variáveis e Dark Mode */
+:root {
+  --cor-primaria: #b91c1c;
+  --cor-fundo: #f8fafc;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-borda: #cbd5e1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-fundo: #0f172a;
+    --cor-superficie: #1e293b;
+    --cor-texto: #f1f5f9;
+    --cor-borda: #334155;
+  }
+}
+
+/* Aplicado manualmente no <html>: <html lang="pt-BR" data-theme="dark"> */
+[data-theme="dark"] {
+  --cor-fundo: #0f172a;
+  --cor-superficie: #1e293b;
+  --cor-texto: #f1f5f9;
+  --cor-borda: #334155;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.cabecalho {
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background-color: var(--cor-superficie);
+  border: 2px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* :is() assume a maior especificidade da lista */
+article :is(h2, h3, h4) {
+  color: var(--cor-primaria);
+  margin-bottom: 0.5rem;
+}
+
+/* :where() tem especificidade ZERO (0,0,0,0) */
+:where(ul, ol) {
+  padding-left: 1.5rem;
+  margin-block: 0.75rem;
+}
+
+/* :has() estiliza o pai quando contém um filho específico */
+.form-card:has(input:user-invalid) {
+  border-color: #dc2626;
+}
+
+/* Fórmula matemática An+B + pseudoelementos */
+.lista-destaque li:nth-child(3n+1) {
+  font-weight: 700;
+}
+
+li::marker {
+  color: var(--cor-primaria);
+  font-size: 1.1em;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-size: 1rem;
+}
+
+input::placeholder {
+  color: #64748b;
+  font-style: italic;
+}
+
+.aviso {
+  color: var(--cor-alerta, #dc2626);
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+
+a {
+  color: var(--cor-primaria);
+}
