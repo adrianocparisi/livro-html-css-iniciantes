@@ -4,10 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Capítulo 17 — Animações 60fps e Arquitetura BEM</title>
-  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/estilo.css?v=2">
 </head>
 <body>
-  <main class="container">
+  <input type="checkbox" id="forcar-animacoes" class="controle-oculto">
+
+  <main class="container pagina-cap17">
+    <div class="aviso-reduced-motion" role="status">
+      <p>
+        <strong>Modo de acessibilidade detectado (<code>prefers-reduced-motion: reduce</code>):</strong>
+        os efeitos de animação estão desativados nas configurações do seu sistema (Windows/navegador),
+        por isso o CSS reduziu automaticamente as animações a <code>0.01ms</code>.
+      </p>
+      <label for="forcar-animacoes" class="btn-motion">
+        <span class="btn-motion__ligar">Ativar prévia didática das animações</span>
+        <span class="btn-motion__desligar">Voltar a respeitar Redução de Movimento</span>
+      </label>
+    </div>
+
     <header class="topo">
       <h1>Capítulo 17 — Animações a 60fps e Metodologia BEM</h1>
       <p>
@@ -45,21 +59,23 @@
     </section>
 
     <section class="pista-box" aria-labelledby="tit-curvas">
-      <h2 id="tit-curvas" class="secao-titulo">2. Comparativo Visual de Curvas (passe o mouse no quadro abaixo)</h2>
-      <div class="pista-curvas" tabindex="0" aria-label="Passe o mouse ou foque para comparar curvas de aceleração">
-        <div class="pista__linha">
+      <h2 id="tit-curvas" class="secao-titulo">2. Comparativo Visual de Curvas (passe o mouse ou clique na pista)</h2>
+      <input type="checkbox" id="disparar-curvas" class="controle-oculto">
+      <label for="disparar-curvas" class="pista-curvas">
+        <span class="pista__dica">Passe o mouse ou clique aqui para disparar a comparação entre <code>linear</code>, <code>ease</code> e <code>cubic-bezier</code>:</span>
+        <span class="pista__linha">
           <span class="pista__rotulo"><code>linear</code></span>
-          <div class="pista__trilho"><span class="pista__bola pista__bola--linear"></span></div>
-        </div>
-        <div class="pista__linha">
+          <span class="pista__trilho"><span class="pista__bola pista__bola--linear"></span></span>
+        </span>
+        <span class="pista__linha">
           <span class="pista__rotulo"><code>ease</code></span>
-          <div class="pista__trilho"><span class="pista__bola pista__bola--ease"></span></div>
-        </div>
-        <div class="pista__linha">
+          <span class="pista__trilho"><span class="pista__bola pista__bola--ease"></span></span>
+        </span>
+        <span class="pista__linha">
           <span class="pista__rotulo"><code>cubic-bezier(0.22, 1, 0.36, 1)</code></span>
-          <div class="pista__trilho"><span class="pista__bola pista__bola--bezier"></span></div>
-        </div>
-      </div>
+          <span class="pista__trilho"><span class="pista__bola pista__bola--bezier"></span></span>
+        </span>
+      </label>
     </section>
 
     <p class="voltar"><a href="../index.html">Voltar ao índice do repositório</a></p>

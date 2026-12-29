@@ -19,9 +19,61 @@ body {
   padding: 2rem 1rem;
 }
 
+.controle-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .container {
   max-width: 1000px;
   margin-inline: auto;
+}
+
+/* Banner exibido apenas quando o sistema está com prefers-reduced-motion: reduce */
+.aviso-reduced-motion {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: #fef9c3;
+  border: 2px solid #eab308;
+  color: #422006;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.aviso-reduced-motion p {
+  flex: 1 1 320px;
+  font-size: 0.92rem;
+}
+
+.btn-motion {
+  display: inline-block;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-motion__desligar {
+  display: none;
+}
+
+#forcar-animacoes:checked ~ .pagina-cap17 .btn-motion__ligar {
+  display: none;
+}
+
+#forcar-animacoes:checked ~ .pagina-cap17 .btn-motion__desligar {
+  display: inline;
 }
 
 .topo {
@@ -160,11 +212,12 @@ body {
   flex-direction: column;
   gap: 1rem;
   cursor: pointer;
+  user-select: none;
 }
 
-.pista-curvas:focus-visible {
-  outline: 3px solid #facc15;
-  outline-offset: 3px;
+.pista__dica {
+  font-size: 0.9rem;
+  color: #475569;
 }
 
 .pista__linha {
@@ -179,6 +232,7 @@ body {
 }
 
 .pista__trilho {
+  display: block;
   background: #e2e8f0;
   border-radius: 999px;
   padding: 6px;
@@ -187,7 +241,7 @@ body {
 
 .pista__bola {
   display: block;
-  width: 40px;
+  width: 44px;
   height: 20px;
   border-radius: 999px;
   background: var(--cor-primaria);
@@ -209,7 +263,7 @@ body {
 }
 
 .pista-curvas:hover .pista__bola,
-.pista-curvas:focus-visible .pista__bola {
+#disparar-curvas:checked + .pista-curvas .pista__bola {
   transform: translateX(min(58vw, 520px));
 }
 
@@ -223,7 +277,13 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  .aviso-reduced-motion {
+    display: flex;
+  }
+
+  #forcar-animacoes:not(:checked) ~ .pagina-cap17 *,
+  #forcar-animacoes:not(:checked) ~ .pagina-cap17 *::before,
+  #forcar-animacoes:not(:checked) ~ .pagina-cap17 *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
